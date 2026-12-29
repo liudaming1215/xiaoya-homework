@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>小芽作业</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="sprout-build" content="3.0.2">
+<meta name="theme-color" content="#f5f7f2">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="小芽作业">
+<link rel="manifest" href="./manifest.webmanifest" crossorigin="use-credentials">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="icon" href="./icon-192.png">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#213f3b;--sub:#657e79;--green:#19795b;--pale:#e5f6ec;--line:#e4ede8}
+body{margin:0;background:#f5f7f2;color:var(--ink);font:16px/1.5 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:15px;background:white;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 17px;min-height:46px;font-weight:600;touch-action:manipulation;transition:transform .15s,filter .15s}
+button:active{transform:scale(.97)}button:hover{filter:brightness(.975)}button:disabled{opacity:.38;cursor:default}
+svg{flex-shrink:0;vertical-align:middle}h1,h2,h3,p{margin:0}h2{font-size:22px}h3{font-size:18px}small,.muted{color:var(--sub);font-size:14px}
+#app{width:min(1180px,93%);margin:auto;padding:0 0 20px}
+header,.row,.brand,nav,.line,.tag,.ico,.status,.actions,.metric,.foot{display:flex;align-items:center;gap:12px}
+header,.row{justify-content:space-between}header{height:clamp(80px,11vh,106px)}
+.brand{font-size:24px;font-weight:800;letter-spacing:1px;gap:9px}
+.date{font-size:16px;font-weight:500;letter-spacing:0;border-left:1px solid #d1ded6;padding-left:20px;margin-left:10px;color:var(--sub)}
+nav button,.outline{border:1px solid var(--line);box-shadow:0 2px 4px #19383104}
+nav button{color:#42615a}nav button:last-child{background:#e4efe7;border-color:#e4efe7;color:#29634d}
+.board{display:grid;grid-template-columns:35% 1fr;gap:22px;min-height:clamp(570px,calc(100svh - 164px),760px)}
+.card{border-radius:30px;background:white;border:1px solid #e3ebe5;box-shadow:0 6px 24px #39564606;min-width:0}
+aside{padding:26px 22px 18px;display:flex;flex-direction:column}
+.count{font-size:15px;color:#617b71}.count b{font-size:21px;color:var(--green)}
+.progress{display:flex;gap:5px;margin:14px 0 19px}.progress i{flex:1;background:#eaf0ec;height:8px;border-radius:12px}.progress .filled{background:#54ba87}
+.list{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:5px;max-height:590px;overflow:auto}
+.item{display:flex;align-items:center;gap:13px;padding:10px 12px;min-height:68px;border:2px solid transparent;border-radius:18px;flex-shrink:0}
+.item.current{background:#e9f8ee;border-color:#69be92}
+.ico{width:44px;height:44px;justify-content:center;border-radius:14px;flex-shrink:0}
+.desc{flex:1;min-width:0;overflow-wrap:anywhere}.desc b{display:block;font-size:17px;line-height:1.45}.desc small{display:block;margin-top:2px;font-size:13px}
+.done b{color:#667d75}.end{color:#a6b7b0}.done .end,.current .end{color:#29996a}
+.sum{border-top:1px dashed #dbe6df;padding:17px 3px 0;margin-top:16px;color:var(--sub);font-size:15px}.sum b{color:var(--ink);font-size:18px;font-variant-numeric:tabular-nums}
+.focus{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(#e1f5f1,#f1fbf1 65%,#e1f5de);border-color:#d8ebe3;display:flex;flex-direction:column;text-align:center;justify-content:center;align-items:center;padding:35px 24px clamp(142px,21vh,210px)}
+.scene{position:absolute;left:0;bottom:-1px;width:100%;z-index:-1;pointer-events:none;max-height:clamp(185px,31vh,300px)}
+.sky{position:absolute;width:100%;top:0;left:0;z-index:-1}
+.tag{background:#ffffffcf;border:1px solid #fff;border-radius:40px;padding:7px 17px;gap:8px;font-weight:650;color:#316854;font-size:16px}
+h1{font-size:clamp(30px,3.45vw,44px);line-height:1.35;overflow-wrap:anywhere;max-width:100%;margin:17px 0 0;letter-spacing:1px}
+.timer{font:650 clamp(69px,8.9vw,112px)/1.18 "Avenir Next","Helvetica Neue",Arial,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:#173f38;margin:clamp(18px,3.5vh,38px) 0 3px}
+.timer span{color:#78a093;font-weight:500;padding:0 .035em}
+.status{justify-content:center;color:#547b6d;font-size:16px;gap:7px}
+.status:before{content:"";width:8px;height:8px;border-radius:50%;background:#80af9f}
+.status.live:before{background:#14a467;box-shadow:0 0 0 5px #32a6721c}
+.actions{justify-content:center;margin-top:clamp(24px,4.5vh,44px);gap:18px;flex-wrap:wrap}
+.primary{background:#187c5c;color:#fff;box-shadow:0 4px 0 #115f47}
+.actions button{font-size:22px;min-height:68px;min-width:155px;border-radius:24px;padding:12px 26px;gap:12px}
+.actions button:only-child{min-width:235px}.actions .outline{box-shadow:0 4px 0 #d3e6da;color:var(--green)}
+.foot{justify-content:center;margin-top:14px;color:var(--sub);font-size:14px;flex-wrap:wrap;gap:6px}
+.link{color:var(--green);background:none;padding:4px 8px;min-height:42px}
+.wrap{max-width:970px;margin:auto;padding:clamp(16px,3vw,36px)}
+.wrap>.row{margin-bottom:20px;flex-wrap:wrap}
+.edit{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.edit button{padding:9px;min-width:44px;color:#527369}.edit button.danger,.danger{color:#b94e3c}
+.edit .num{font-weight:600;color:#789088;font-variant-numeric:tabular-nums}
+.tools{display:flex;align-items:center;flex-wrap:wrap}
+.add{background:#e6f6eb;color:#177451}
+.bottom{margin-top:24px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+dialog{color:var(--ink);border:0;box-shadow:0 18px 70px #28433626;border-radius:25px;padding:26px;width:min(450px,94%);max-height:90svh}
+dialog::backdrop{background:#11392f52;backdrop-filter:blur(5px)}
+dialog p{margin:16px 0;overflow-wrap:anywhere}label{display:block;margin:17px 0 6px;color:var(--sub)}
+input,select{display:block;background:white;border:1px solid #bfd0c5;border-radius:12px;width:100%;padding:12px;font-size:17px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.chips button{background:#edf5ef;font-size:14px;padding:6px 12px;min-height:42px}
+.empty{padding:40px 8px;text-align:center;color:var(--sub)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 28px}
+.metric{background:#eef7f1;border-radius:18px;padding:17px;align-items:flex-start;flex-direction:column;gap:5px}
+.metric b{font-size:clamp(17px,2.3vw,26px)}.metric span{font-size:14px;color:var(--sub)}
+.history{display:flex;width:100%;text-align:left;justify-content:space-between;padding:18px 8px;border-bottom:1px solid var(--line);border-radius:0;flex-wrap:wrap}
+.breakdown{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 26px}
+.breakdown b{padding:8px 12px;border-radius:12px;font-size:15px}
+#toast{background:#213f3b;color:white;border-radius:16px;position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:14px 24px;width:max-content;max-width:90%;z-index:20;pointer-events:none}
+#toast:empty{display:none}.celebrate{animation:bounce .45s ease-out}
+@keyframes bounce{0%{transform:scale(.92)}65%{transform:scale(1.05)}100%{transform:scale(1)}}
+@media(max-width:1050px){.board{gap:15px;grid-template-columns:36% 1fr}aside{padding:20px 14px 16px}.item{padding:8px;gap:10px}.desc b{font-size:16px}.date{font-size:14px}.focus{padding-inline:14px}}
+@media(max-height:760px) and (min-width:841px){header{height:74px}.board{min-height:calc(100svh - 134px)}.item{min-height:60px;padding-block:6px}.focus{padding-bottom:140px}.timer{margin-top:14px}.progress{margin:10px 0}.sum{margin-top:10px;padding-top:10px}.foot{margin-top:6px}.scene{max-height:200px}.actions{margin-top:22px}}
+@media(max-width:840px){.board{display:flex;flex-direction:column-reverse}.focus{min-height:520px;padding-bottom:146px}.timer{font-size:clamp(55px,12vw,90px);margin-top:14px}.actions{margin-top:20px}.scene{max-height:193px}aside{padding:20px}.list{display:grid;grid-template-columns:1fr 1fr}.date{display:none}.stats{grid-template-columns:1fr 1fr}.edit{gap:6px}.brand{font-size:21px}nav{gap:6px}nav button{padding:8px 12px;font-size:14px}.card{border-radius:24px}}
+@media(max-width:600px){.brand{font-size:18px;gap:4px}.brand svg{width:32px}nav button{font-size:13px;padding:6px 9px;gap:4px}nav svg{display:none}header{height:68px}.list{display:flex}.focus{min-height:413px;padding:22px 10px 109px}.actions button{font-size:18px;padding:10px 15px;min-width:120px;min-height:55px;border-radius:18px}.actions button:only-child{min-width:185px}.actions{gap:10px}h1{font-size:26px;margin-top:11px}.edit{flex-wrap:wrap}.edit .tools{width:100%;justify-content:flex-end}.foot{font-size:12px}.row{gap:8px}h2{font-size:19px}.metric{padding:12px}.tag{font-size:14px}.wrap .edit .desc{min-width:37%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<link rel="stylesheet" href="parent.css">
+<div id="app"><p class="empty">正在打开小芽作业…</p></div>
+<div class="offlineLine"><button type="button" id="offlineState" data-op="installInfo">正在准备离线文件</button></div><dialog id="modal"></dialog><div role="status" id="toast"></div>
+<script src="storage.js"></script>
+<script src="parent.js"></script>
+<script src="offline.js"></script>
+<script>
+const $=s=>document.querySelector(s), app=$('#app'),modal=$('#modal')
+const paths={
+ history:'M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2',
+ parent:'M16 21v-2a6 6 0 0 0-12 0v2M14 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M17 12l2 2 4-5',
+ clock:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 7v5l3 2',
+ book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+ math:'M3 7h8M7 3v8M15 7h6M4 15l6 6M4 21l6-6M15 16h6M15 20h6',
+ en:'M2 17 7 5l5 12M4 13h6M21 17V9m0 4a3.6 4 0 1 1-7 0 3.6 4 0 1 1 7 0',
+ star:'M12 2l3.2 6.4L22 10l-5 5 1.3 7-6.3-3.5L5.7 22 7 15l-5-5 6.8-1.6Z',
+ lock:'M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5zM12 14v3',
+ check:'m5 12 5 5L20 6',play:'M7 4L20 12 7 20Z',pause:'M8 5v14M16 5v14',
+ up:'m6 15 6-6 6 6',down:'m6 9 6 6 6-6',next:'m9 6 6 6-6 6',plus:'M12 4v16M4 12h16',
+ edit:'M4 16 17 3l4 4L8 20l-5 1zM14 6l4 4',trash:'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 11v5M14 11v5',
+ list:'M10 6h11M10 12h11M10 18h11M3 6l1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2',
+ back:'M20 12H4m7-7-7 7 7 7',close:'M6 6l12 12M18 6 6 18'
+}
+function icon(name,size=21){return '<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="'+(name==='play'?'currentColor':'none')+'" stroke="currentColor" stroke-width="'+(name==='pause'?4:2)+'" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[name]+'"/></svg>'}
+const logo='<svg width="43" height="45" viewBox="0 0 46 48"><rect x="1" y="5" width="44" height="42" rx="15" fill="#217f5d"/><path fill="#fffbea" d="M8 19Q16 17 22 22V39Q15 35 8 36ZM38 19Q30 17 24 22V39Q31 35 38 36Z"/><path d="M23 21Q23 11 31 8" stroke="#cced92" stroke-width="2.3" fill="none"/><path d="M22 17Q12 19 11 9Q21 7 22 17M23 14Q22 2 36 2Q36 14 23 14" fill="#b6e57c"/></svg>'
+const sky='<svg class="sky" viewBox="0 0 700 245"><g fill="#fff" opacity=".78"><path d="M28 90q-8-22 18-22 3-27 30-23 18 1 21 20 25-1 26 19 0 8-12 8H35Z"/><path d="M566 134q-4-15 15-16 2-25 24-21 14 0 19 16 26 0 26 17 0 6-8 6h-71Z"/></g><g fill="#f5c55b"><path d="M140 170q2 12 12 14-10 1-12 14-2-12-12-14 10-1 12-14M552 45q1 11 11 12-10 1-11 12-2-11-11-12 9-1 11-12"/></g><circle fill="#91cdb2" cx="169" cy="68" r="4"/><circle fill="#b4dcd1" cx="568" cy="186" r="5"/></svg>'
+const scene=`<svg class="scene" viewBox="0 0 700 280" preserveAspectRatio="none" aria-hidden="true">
+<defs><g id="flower"><path d="M0 0v24q-12-3-13-11 9-2 13 7" stroke="#6bb28b" fill="#6bb28b" stroke-width="2"/><path d="M0-5C-7-19-17-6-8-2C-23 1-12 15-5 7C-7 21 9 17 6 6C20 13 21-6 9-3C16-16 1-17 0-5" fill="#fffdf5"/><circle r="5.5" fill="#ffbd45"/></g></defs>
+<path d="M0 118Q130 126 255 212Q508 113 700 132V280H0" fill="#cdebcf"/>
+<path d="M0 190Q172 114 417 229Q611 141 700 171V280H0" fill="#b7e2c4"/>
+<path d="M0 235Q204 168 443 226Q566 260 700 219V280H0" fill="#94d3ab"/>
+<g fill="#68b88a"><path d="M25 242q-32-65-8-65 14-2 17 41 3-80 28-69 20 7-12 69 38-48 50-26 8 19-50 50M650 248q-27-51-9-58 14 0 20 25-2-65 21-60 22 5-9 68 16-26 27-26v48Z"/></g>
+<use href="#flower" x="69" y="215"/><use href="#flower" transform="translate(137 238) scale(.72)"/><use href="#flower" transform="translate(664 233) scale(.75)"/>
+<g fill="#caeb9b"><ellipse cx="214" cy="230" rx="7" ry="3"/><ellipse cx="237" cy="222" rx="5" ry="3"/><ellipse cx="355" cy="252" rx="10" ry="4"/></g>
+<g transform="translate(132 52) scale(.79)"><ellipse fill="#67b48b" opacity=".55" cx="550" cy="244" rx="100" ry="13"/>
+<g stroke="#604f41" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+<path d="M560 166Q623 141 624 209Q625 233 591 229" fill="#f7b14b"/>
+<path fill="#fffaf0" d="M527 167Q497 194 513 226Q493 230 503 242Q525 251 541 240H567Q585 249 598 241Q609 230 590 224Q603 191 577 165Z"/>
+<path fill="#ffce69" d="M517 179Q503 188 506 217Q545 230 596 216Q595 188 577 174Z"/>
+<path d="M519 184l-3 32M581 182l10 32" stroke="#bd8038" stroke-width="7"/>
+<g transform="rotate(9 550 136)">
+<path fill="#fffaf0" d="M501 108C469 41 509 22 528 91Q544 87 557 91C556 17 606 30 583 106Q614 124 604 154Q593 182 546 182Q480 182 480 144Q478 122 501 108Z"/>
+<path d="M510 96Q497 68 505 66Q513 65 518 93M566 92Q568 60 578 62Q585 65 575 95" stroke="#fac4b0" stroke-width="8"/>
+<g stroke="none" fill="#604f41"><ellipse cx="516" cy="133" rx="4.5" ry="6"/><ellipse cx="564" cy="133" rx="4.5" ry="6"/></g>
+<path d="M534 142q5 8 12 0" fill="none"/>
+<g fill="#ffbb9f" stroke="none"><ellipse cx="501" cy="147" rx="10" ry="6"/><ellipse cx="580" cy="147" rx="10" ry="6"/></g></g>
+<g transform="rotate(-27 487 192)"><path d="M476 231V142l11-26 11 26v89Z" fill="#ffcb55"/><path d="M476 142l11-26 11 26Z" fill="#ffe4b5"/><path d="M484 124l3-7 3 7Z" fill="#604f41"/><rect x="476" y="219" width="22" height="18" rx="4" fill="#ff9376"/><path d="M483 150v60" stroke="#fff0b4"/></g>
+<ellipse transform="rotate(-25 500 192)" cx="500" cy="192" rx="16" ry="13" fill="#fffaf0"/>
+<path d="M587 187q-22-4-23 10-1 11 14 11 13-1 14-12" fill="#fffaf0"/></g>
+<path d="M441 95q3 13 14 15-11 2-14 15-2-13-14-15 12-2 14-15M617 74q1 9 10 10-9 2-10 11-2-9-11-11 9-1 11-10" fill="#f6bb4f"/></g>
+</svg>`
+</script>
+<script>
+const subjects={
+ 数学:['math','#e1efff','#356eb3','口算练习','数学练习册','错题订正'],
+ 语文:['book','#ffebe1','#bf593d','抄写生字','背诵课文','课外阅读'],
+ 英语:['en','#eee9fc','#7352b2','单词听写','课文朗读','英语听力'],
+ 科学:['star','#fff1cd','#96671f','科学练习','观察日记'],
+ 其他:['star','#e4f3ee','#286956','练字','阅读']
+}
+const pad=x=>String(x).padStart(2,'0')
+function day(n=Date.now()){const d=new Date(n);return [d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-')}
+function dateName(k){const d=new Date(k+'T12:00');return (d.getMonth()+1)+'月'+d.getDate()+'日　星期'+'日一二三四五六'[d.getDay()]}
+function time(ms,rich=false){const s=Math.floor(Math.max(0,ms)/1000);return [Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(pad).join(rich?'<span>:</span>':':')}
+function hm(ms){return new Date(ms).toTimeString().slice(0,8)}
+function task(sub,title){return {sub,title,elapsed:0,start:0,end:0,run:0}}
+function example(){const now=Date.now(),tasks=[task('语文','抄写生字'),task('数学','口算 50 题'),task('数学','练习册第 32 页'),task('语文','背诵第 15 课'),task('英语','单词听写'),task('英语','朗读课文')];Object.assign(tasks[0],{start:now-1660000,end:now-741000,elapsed:919000});Object.assign(tasks[1],{start:now-641000,end:now,elapsed:641000});return {key:day(),tasks,demo:true}}
+const elapsed=(t,n=Date.now())=>t.elapsed+(t.run?Math.max(0,n-t.run):0)
+const total=(tasks,n=Date.now())=>tasks.reduce((v,t)=>v+elapsed(t,n),0)
+function transition(tasks,action,now){
+ const t=tasks.find(t=>!t.end);if(!t)return
+ if(t.id)SproutStore.advance(t,action,now)
+ if(action==='start'&&!t.run){t.start ||= now;t.run=now}
+ if((action==='pause'||action==='finish')&&t.start){
+ t.elapsed=elapsed(t,now);t.run=0;if(action==='finish')t.end=now
+ }
+}
+</script>
+<script>
+let minimal=false,finishAt=0;const KEY='sprout-timer-prototype-v1'
+let store,revision,data,db,session,view='child',draft,selected,noticeTimer,pendingImport,busy=false
+
+function loadState(state){
+ revision=state.revision;data=state.data;db=data.days
+ const latest=Object.keys(db).sort().pop()
+ session=latest&&(latest===day()||db[latest].tasks.some(t=>t.start&&!t.end))?db[latest]:latest?{key:day(),tasks:[]}:example()
+}
+async function save(){
+ if(session.demo)return
+ SproutStore.prepare(session)
+ db[session.key]=session
+ revision=await store.commit(data,revision,session.key)
+}
+function fail(err){
+ modal.close()
+ app.innerHTML='<section class="card wrap" style="margin:6vh auto"><h2>本次操作未能保存或读取</h2><p style="margin:1em 0">'+esc(err.message||String(err))+'</p><p>请重新打开，核对上一次保存的记录。</p>'+btn('reload','重新打开','primary')+'</section>'
+}
+const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const btn=(op,label,cls='',extra='')=>'<button type="button" data-op="'+op+'" class="'+cls+'" '+extra+'>'+label+'</button>'
+function badge(t){let [ic,bg,c]=styleFor(t.sub);return '<span class="ico" style="background:'+bg+';color:'+c+'">'+icon(ic,24)+'</span>'}
+function toast(s){$('#toast').textContent=s;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('#toast').textContent='',2400)}
+function show(html){modal.innerHTML=html;if(!modal.open)modal.showModal()}
+function ask(title,message,yes,op){show('<h2>'+title+'</h2><p>'+message+'</p><div class="bottom">'+btn('cancel','取消','outline')+btn(op,yes,'primary')+'</div>')}
+function child(){
+ const ts=session.tasks, i=ts.findIndex(t=>!t.end),t=ts[i]
+ if(!ts.length)return '<section class="card wrap empty"><h2>今天还没有作业安排</h2><p style="margin:18px">请家长先添加作业，再交给孩子计时。</p>'+btn('parent','布置今日作业','primary')+'</section>'
+ if(!t)return report(session)
+ let side='<aside class="card"><div class="row"><h2>今日作业</h2><span class="count">已完成 <b>'+i+'</b> / '+ts.length+'</span></div><div class="progress">'+ts.map((x,k)=>'<i class="'+(k<i?'filled':'')+'"></i>').join('')+'</div><div class="list">'+ts.map((x,k)=>'<div class="item '+(k===i?'current':x.end?'done':'')+'">'+badge(x)+'<div class="desc"><b>'+esc(x.title)+'</b><small>'+esc(x.sub)+(x.end?' · '+time(x.elapsed):k===i?' · 当前作业':'')+'</small></div><span class="end">'+(x.end?'<span style="display:flex;border-radius:50%;background:#49ad7b;color:white;padding:3px">'+icon('check',15)+'</span>':icon(k===i?'next':'lock',k===i?21:17))+'</span></div>').join('')+'</div><div class="row sum"><div class="line">'+icon('clock',18)+'累计用时</div><b id="total">'+time(total(ts))+'</b></div></aside>'
+ let controls=t.run?btn('pause',icon('pause',24)+'暂停','outline'):btn('start',icon('play',24)+(t.start?'继续计时':'开始计时'),'primary')
+ if(t.start)controls+=btn('finish',icon('check',26)+'完成',t.run?'primary':'outline')
+ const toggle=btn('minimal',minimal?'显示清单':'专注模式','modeBtn','aria-pressed="'+minimal+'"')
+ const next=ts[i+1]?'<div class="upcoming">下一项　'+esc(ts[i+1].title)+'</div>':''
+ return '<main class="board'+(minimal?' minimal':'')+'">'+side+'<section class="card focus">'+toggle+sky+scene+'<div class="tag">'+icon(styleFor(t.sub)[0],20)+esc(t.sub)+' · 第 '+(i+1)+' 项</div><h1>'+esc(t.title)+'</h1><div class="timer" id="time">'+time(elapsed(t),true)+'</div><div class="status '+(t.run?'live':'')+'">'+(t.run?'计时中':t.start?'已暂停':'准备好就开始吧')+'</div><div class="actions">'+controls+'</div>'+next+'</section></main>'
+}
+function report(s,inParent=false){
+ const ts=s.tasks,finished=ts.filter(t=>t.end),all=ts.length===finished.length,now=Date.now(),used=total(ts,now)
+ const current=ts.find(t=>t.start&&!t.end)
+ const stop=all?ts.at(-1).end:current||s.key===day()?now:finished.at(-1)?.end
+ const span=ts[0]?.start?stop-ts[0].start:0
+ const pauses=ts.reduce((v,t)=>v+(t.start?Math.max(0,(t.end||now)-t.start-elapsed(t,now)):0),0)
+ const sums=new Map()
+ ts.forEach(t=>sums.set(t.sub,(sums.get(t.sub)||0)+elapsed(t,now)))
+ const totals=[['作业用时',used],['暂停时间',pauses],['作业间隔',span-used-pauses],['总跨度',span]]
+ const title=all?'🌱 作业全部完成啦！':'作业用时明细'
+ const back=inParent?btn('tab:history','返回历史明细','outline'):view==='detail'?btn('history','返回历史记录','outline'):s.demo?btn('reset','重新体验','outline'):btn('history','查看历史记录','outline')
+ return '<main class="card wrap">'+panelTop(title,'<small>'+s.key+(s.demo?' · 示例':'')+'</small>')+
+  '<div class="stats">'+totals.map(([k,v])=>'<div class="metric"><span>'+k+'</span><b>'+time(v)+'</b></div>').join('')+'</div><h3>各科用时</h3>'+
+  '<div class="breakdown">'+[...sums].map(([k,v])=>'<b style="background:'+styleFor(k)[1]+';color:'+styleFor(k)[2]+'">'+esc(k)+'　'+time(v)+'</b>').join('')+'</div>'+
+  '<div class="row"><h3>逐项记录</h3><small>已完成 '+finished.length+' / '+ts.length+'</small></div>'+
+  ts.map((t,j)=>'<div class="edit reportLine">'+badge(t)+'<div class="desc"><b>'+esc(t.title)+'</b><small>'+esc(t.sub)+(t.legacy?' · 含旧版累计':'')+
+   (t.start?' · '+hm(t.start)+' – '+(t.end?hm(t.end):t.run?'计时中':'暂停中')+' · 暂停 '+time((t.end||now)-t.start-elapsed(t,now)):' · 待开始')+'</small>'+
+   (inParent&&t.review?'<p class="reviewNote">'+(t.review.ms!=null?'复核 '+time(t.review.ms)+' · ':'')+esc(t.review.note)+'</p>':'')+'</div>'+
+   '<b>'+time(elapsed(t,now))+'</b>'+(inParent&&t.end?btn('review:'+j,'复核','add'):'')+'</div>').join('')+
+   (inParent?'<p class="muted method">本页合计展示原始计时。家长复核用时可在「用时统计」中查看。</p>':'')+
+   '<div class="bottom">'+back+(s.demo?btn('parent','布置自己的作业','primary'):btn('export','导出 CSV 明细','add'))+'</div></main>'
+}
+function legacyText(){
+ try{return localStorage.getItem(KEY)}catch{return null}
+}
+function management(){
+ return '<div style="margin-top:28px;padding-top:20px;border-top:1px solid var(--line)"><h3>本机数据管理</h3><p class="muted" style="margin:10px 0">'+(revision?'JSON 备份包含档案、目录和逐项计时记录。请保存到其他位置，换设备时可在空库恢复。':'如有旧记录，请在保存档案或新清单之前，先导入旧版导出的 JSON 文件。')+'</p><div class="tools" style="gap:10px">'+
+ (revision?btn('backup','保存 JSON 备份','add')+btn('verifyBackup','检查备份文件','outline'):(legacyText()?btn('migrate','检查原型记录','add'):'')+btn('restore','选择 JSON 备份','outline'))+'</div>'+Offline.reminder()+'</div>'
+}
+function preview(source,kind){
+ SproutStore.validate(source,subjects)
+ const days=Object.keys(source.days).sort()
+ if(!days.length&&kind!=='恢复备份')throw Error('文件中没有正式作业。')
+ if(revision)throw Error('只能导入到空库。')
+ pendingImport=source
+ const tasks=Object.values(source.days).flatMap(p=>p.tasks)
+ ask(kind,(days.length?days[0]+' 至 '+days.at(-1):'档案与目录')+'<br>共 '+days.length+' 天、'+tasks.length+' 项作业。'+(tasks.some(t=>t.run)?'<br>有一项仍在计时，将按原开始时间继续。':'')+'<br>确认后写入本机数据库，保留原文件及旧版记录。','确认导入','import')
+}
+function pickFile(checkOnly=false){
+ const input=document.createElement('input');input.type='file';input.accept='.json,application/json'
+ input.onchange=async()=>{
+  const f=input.files[0];if(!f)return
+  try{
+   const payload=JSON.parse(await f.text())
+   if(payload.format!=='sprout-homework'||![1,2].includes(payload.version))throw Error('无法识别此备份版本。')
+   if(payload.version===2&&(!payload.data?.profile||!payload.data?.catalog))throw Error('备份缺少档案或目录。')
+   if(checkOnly){
+    const source=SproutStore.validate(payload.data,subjects)
+    const list=Object.keys(source.days).sort()
+    const tasks=Object.values(source.days).flatMap(plan=>plan.tasks)
+    const used=tasks.reduce((sum,t)=>sum+t.elapsed,0)
+    const same=source.familyId===data.familyId&&source.childId===data.childId
+    const dates=list.length?list[0]+' 至 '+list.at(-1):'只有档案和目录'
+    show('<h2>备份格式检查通过</h2><p>'+dates+'<br>'+list.length+' 天 · '+tasks.length+' 项 · 已记录 '+time(used)+'</p><p>'+(same?'与当前档案编号一致。':'来自其他档案。')+'仅检查文件，未更改本机数据。</p>'+btn('cancel','完成','primary'))
+    return
+   }
+   preview(payload.data,'恢复备份')
+  }catch(err){toast((checkOnly?'检查未通过。':'未导入。')+err.message)}
+ }
+ input.click()
+}
+function downloadBackup(){
+ const json=JSON.stringify({format:'sprout-homework',version:2,exportedAt:new Date().toISOString(),data})
+ const a=document.createElement('a');a.download='小芽作业备份-'+day()+'-'+hm(Date.now()).replaceAll(':','')+'.json'
+ a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));document.body.append(a);a.click();a.remove()
+ setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ Offline.exported();toast('已发起导出，请在「文件」中检查备份。')
+ const tip=$('.backupTip')
+ if(tip)tip.outerHTML=Offline.reminder()
+}
+function historyPage(){
+ const keys=Object.keys(db).sort().reverse()
+ return '<main class="card wrap"><div class="row"><h2>历史记录 <small>本机记录</small></h2>'+btn('child','返回作业','outline')+'</div>'+ (keys.map(k=>{let a=db[k].tasks;return btn('detail:'+k,'<span>'+k+'　'+a.filter(t=>t.end).length+' / '+a.length+' 项</span><span class="line">'+time(total(a))+icon('next')+'</span>','history')}).join('')||'<div class="empty">暂无正式记录。示例体验不会写入历史。</div>')+'<div class="bottom"><small>记录只保存在当前浏览器中。</small>'+(keys.length?btn('export','导出 CSV 明细','add'):'')+'</div>'+management()+'</main>'
+}
+function render(){
+ const editing=view==='parent'
+ const welcome=view==='child'&&session.demo&&!revision&&!session.tasks.some(t=>t.run)
+ const intro=welcome&&!minimal?'<div class="installBar"><span>'+icon('book',20)+' <span id="welcomeState"></span></span>'+btn('restore','导入旧记录','link')+btn('installInfo','<span id="installHelp">安装说明</span>','link')+'</div>':''
+ app.innerHTML='<header><div class="brand">'+logo+'小芽作业<span class="date">'+dateName(session.key)+'</span></div><nav>'+(editing?'<span class="date titleName">'+titleForProfile()+'</span>'+btn('back',icon('back')+'返回作业'):btn(view==='child'?'history':'child',icon(view==='child'?'history':'back')+(view==='child'?'历史记录':'返回作业'))+btn('parent',icon('parent')+'家长管理'))+'</nav></header>'+
+ intro+(editing?familyPanel():view==='history'?historyPage():view==='detail'?report(selected):child())+
+ '<footer class="foot">'+
+ (view==='child'&&session.demo?'示例体验 · 试试按顺序计时，示例不保存 '+btn('parent','布置自己的作业','link'):editing?(familyUI.tab==='plan'?'家长确认顺序后，由孩子手动开始计时。':''):view==='child'&&session.key!==day()?'当前为 '+session.key+' 的作业。'+(session.tasks.some(t=>t.start&&!t.end)?'请先完成正在计时的一项。':btn('today','切换到今天','link')):'')+'</footer>'
+ Offline.paint();window.scrollTo(0,0);const cur=$('.current');if(cur&&$('.list').scrollHeight>$('.list').clientHeight)$('.list').scrollTop=cur.offsetTop-$('.list').firstElementChild.offsetTop-84
+}
+function setup(){
+ draft=session.demo?{key:day(),tasks:[]}:JSON.parse(JSON.stringify(session));view='parent'
+ Object.assign(familyUI,{tab:'plan',filter:'',limit:14,period:'week',anchor:day(),detail:'',baseline:JSON.stringify(draft)})
+ render()
+}
+function exportAll(){
+ const rows=[['作业日期','学科','作业项目','开始','结束','暂停秒数','用时秒数','状态','家长复核秒数','复核备注']]
+ for(const k of Object.keys(db).sort())for(const t of db[k].tasks){
+ const now=Date.now(),u=elapsed(t,now)
+ rows.push([k,t.sub,t.title,t.start?hm(t.start):'',t.end?hm(t.end):'',t.start?Math.round(((t.end||now)-t.start-u)/1000):0,Math.round(u/1000),t.end?'完成':t.run?'计时中':t.start?'暂停':'待开始',t.review?.ms!=null?Math.round(t.review.ms/1000):'',t.review?.note||''])}
+ const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/^[\t\r =+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n')
+ const a=document.createElement('a');a.download='小芽作业-'+day()+'.csv';a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ toast('CSV 已发起导出，换设备请使用 JSON 备份。')
+}
+function updateDay(){
+ if(session.demo||session.key===day()||view!=='child'||modal.open||session.tasks.some(t=>t.start&&!t.end))return
+ if(session.tasks.some(t=>t.end)&&session.tasks.some(t=>!t.end))return
+ session=db[day()]||{key:day(),tasks:[]};render()
+}
+document.addEventListener('click',async e=>{
+ if(busy)return
+ busy=true
+ try{await handle(e)}catch(err){fail(err)}finally{busy=false}
+})
+async function handle(e){
+ const b=e.target.closest('[data-op]');if(!b||b.disabled)return
+ const [op,arg]=b.dataset.op.split(':'),j=Number(arg)
+ if(['installInfo','checkUpdate','applyUpdate'].includes(op))return Offline.action(op)
+ if(view==='parent'&&await familyAction(op,arg,j))return
+ if(op==='minimal'){minimal=!minimal;render();return}
+ if(op==='reload')return location.reload()
+ if(op==='restore'||op==='verifyBackup')return pickFile(op==='verifyBackup')
+ if(op==='backup'){
+  const state=await store.read()
+  if(state.revision!==revision){loadState(state);render();return toast('其他页面有更新，请核对后重新备份。')}
+  if(Object.values(db).some(p=>p.tasks.some(t=>t.run)))return toast('请先暂停计时。')
+  return downloadBackup()
+ }
+ if(op==='migrate'){
+  try{preview(SproutStore.legacy(JSON.parse(legacyText())),'复制原型记录')}catch(err){toast('未导入。'+err.message)}
+  return
+ }
+ if(op==='import'&&changedDraft())return ask('还有未确认的作业','导入后将放弃尚未确认的清单。','继续导入','importConfirmed')
+ if(op==='import'||op==='importConfirmed'){
+  Offline.askPersistence()
+  modal.close()
+  await store.commit(pendingImport,0)
+  loadState(await store.read());pendingImport=null;view='history';render();toast('导入完成，请核对历史记录。');return
+ }
+ if(op==='cancel')return modal.close()
+ 
+ if(op==='export')return exportAll()
+ if(op==='trash')return ask('删除这项作业？',esc(draft.tasks[j].title),'删除','remove:'+j)
+ if(op==='newFamily'){modal.close();return setup()}
+ if(op==='parent'){
+ if(!revision&&legacyText())return show('<h2>检测到原型记录</h2><p>请先在历史记录中检查旧数据。建立新清单后，本机将无法直接合并原型记录。旧版内容仍然保留。</p><div class="bottom">'+btn('newFamily','从空白开始','outline')+btn('history','查看导入选项','primary')+'</div>')
+
+ if(session.demo&&session.tasks.some(t=>t.run))return ask('结束示例体验？','示例不会写入正式记录。','布置作业','manage')
+ if(session.tasks.some(t=>t.run))return ask('先暂停计时？','进入家长管理后，孩子可以回来继续这一项。','暂停并进入','manage')
+ return setup()
+ }
+ if(op==='manage'){modal.close();transition(session.tasks,'pause',Date.now());await save();return setup()}
+ if(op==='finish'){finishAt=Date.now();return ask('这项作业完成了吗？',esc(session.tasks.find(t=>!t.end).title)+' · 确认后记录用时。','确认完成','done')}
+ if(op==='today'){
+ if(session.tasks.some(t=>t.start&&!t.end))return toast('请先完成正在计时的作业')
+ session=db[day()]||{key:day(),tasks:[]}
+ }
+ if(op==='reset'){minimal=false;session=example()}
+ if(op==='remove'){modal.close();draft.tasks.splice(j,1);return redrawPlan()}
+ if(op==='up'||op==='down'){let k=j+(op==='up'?-1:1);[draft.tasks[k],draft.tasks[j]]=[draft.tasks[j],draft.tasks[k]];return redrawPlan()}
+ if(op==='back'||op==='child')view='child'
+ if(op==='save'){
+  if(draft.key!==day()&&!draft.tasks.some(t=>t.start)){
+   return ask('日期已经变化','请返回作业页，按新日期重新布置。','返回作业','discard')
+  }
+  Offline.askPersistence();session=draft;minimal=false;await save();view='child'
+ }
+ if(op==='history'&&modal.open)modal.close()
+ if(op==='history'&&session.tasks.some(t=>t.run))return ask('先暂停计时？','查看记录后，回到当前作业再继续计时。','暂停并查看','look')
+ if(op==='look'){modal.close();transition(session.tasks,'pause',Date.now());await save();view='history'}
+ if(op==='history')view='history'
+ if(op==='detail'){selected=db[arg];view='detail'}
+ if(['start','pause','done'].includes(op)){
+ modal.close();transition(session.tasks,op==='done'?'finish':op,op==='done'?finishAt:Date.now());await save()
+ if(op==='done'&&session.tasks.every(t=>t.end))minimal=false
+ if(op==='done'&&session.tasks.some(t=>!t.end))toast('完成一项！准备好再开始下一项')
+ }
+ render()
+}
+function tick(){
+ updateDay()
+ const t=session.tasks.find(t=>t.run)
+ if(t&&$('#time')){$('#time').innerHTML=time(elapsed(t),true);$('#total').textContent=time(total(session.tasks))}
+}
+async function boot(){
+ Offline.start()
+ store=await SproutStore.open(subjects)
+ loadState(await store.read())
+ render()
+ setInterval(()=>{if(!busy&&$('header'))tick()},500)
+ const current=session.tasks.find(t=>t.run)
+ if(current&&!session.demo)toast('已恢复「'+current.title+'」计时，当前用时 '+time(elapsed(current)))
+ if(!revision&&legacyText())$('.foot').innerHTML='检测到旧版数据 '+btn('history','到历史记录检查并导入','link')
+}
+boot().catch(fail)
+</script>
+</html>
